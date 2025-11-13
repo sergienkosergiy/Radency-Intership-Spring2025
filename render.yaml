@@ -14,6 +14,11 @@ services:
         value: event-management-api
       - key: JWT__Audience
         value: event-management-app
+      - key: ConnectionStrings__DefaultConnection
+        fromService:
+          name: eventmanagement-db
+          type: pserv
+          property: connectionString
 
   - type: web
     name: event-management-frontend
