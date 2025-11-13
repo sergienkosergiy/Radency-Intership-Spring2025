@@ -1,0 +1,14 @@
+{
+  "name": "event-management-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "ng build",
+    "start": "ng serve --port 4200",
+    "test:e2e": "npx playwright test --project=chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "playwright": "^1.40.0"
+  }
+}

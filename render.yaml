@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: event-management-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    region: oregon
+    plan: free
+    healthCheckPath: /health
+    healthCheckInterval: 10
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: JWT__Issuer
+        value: event-management-api
+      - key: JWT__Audience
+        value: event-management-app
+
+  - type: web
+    name: event-management-frontend
+    env: docker
+    dockerfilePath: ./frontend/Dockerfile
+    region: oregon
+    plan: free
+    envVars:
+      - key: ANGULAR_API_URL
+        fromService:
+          name: event-management-backend
+          type: web
+          property: url
+        value: /api
+
+  - type: pserv
+    name: eventmanagement-db
+    ipAllowList: []
+    plan: free
+    postgresMajorVersion: 16

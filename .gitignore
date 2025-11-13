@@ -1,0 +1,27 @@
+# General
+*.user
+*.suo
+*.log
+*.tmp
+*.DS_Store
+
+# Backend
+backend/**/bin/
+backend/**/obj/
+backend/.vs/
+backend/.vscode/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.vscode/
+
+# Env
+.env
+
+# Coverage
+**/TestResults/
+**/coverage/
+sec/
+sec/
